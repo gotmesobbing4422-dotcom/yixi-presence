@@ -1,0 +1,25 @@
+name: Build Mac App
+
+on: [push]
+
+jobs:
+  build:
+    runs-on: macos-latest
+
+    steps:
+      - name: Download project
+        uses: actions/checkout@v4
+
+      - name: Install Python libraries
+        run: |
+          pip3 install pypresence pystray pillow pyinstaller
+
+      - name: Build the Mac app
+        run: |
+          pyinstaller --windowed --onefile presence.py
+
+      - name: Upload result
+        uses: actions/upload-artifact@v4
+        with:
+          name: mac-build
+          path: dist/

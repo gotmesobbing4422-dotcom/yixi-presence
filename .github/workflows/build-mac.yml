@@ -7,18 +7,25 @@ jobs:
     runs-on: macos-latest
 
     steps:
-      - name: Download project
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
 
-      - name: Install Python libraries
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Create virtual environment
         run: |
-          pip3 install pypresence pystray pillow pyinstaller
+          python -m venv venv
+          source venv/bin/activate
+          pip install pypresence pystray pillow pyinstaller
 
-      - name: Build the Mac app
+      - name: Build the app
         run: |
-          pyinstaller --windowed --onefile presence.py
+          source venv/bin/activate
+          pyinstaller --windowed presence.py
 
-      - name: Upload result
+      - name: Upload build
         uses: actions/upload-artifact@v4
         with:
           name: mac-build
